@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "ArXiv PDF Downloader",
+  "version": "1.0",
+  "description": "Download ArXiv PDFs from open tabs and close them",
+  "permissions": ["tabs", "downloads", "storage"],
+  "host_permissions": [
+    "*://arxiv.org/*",
+    "*://export.arxiv.org/*",
+    "*://huggingface.co/*",
+    "*://ar5iv.org/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ArXiv PDF Downloader",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

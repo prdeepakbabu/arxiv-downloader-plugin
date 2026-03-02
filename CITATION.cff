@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "ArXiv PDF Downloader"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Piskala
+    given-names: Deepak Babu
+repository-code: "https://github.com/prdeepakbabu/arxiv-pdf-downloader"
+license: MIT
+version: "1.0.0"
+date-released: "2026-03-01"
+keywords:
+  - arxiv
+  - chrome-extension
+  - pdf-downloader
+  - research-papers
+  - ai
+  - machine-learning
+abstract: >-
+  A Chrome extension that batch-downloads PDFs from ArXiv, HuggingFace Papers,
+  and ar5iv tabs, embeds rich metadata, classifies papers by AI topic, and
+  organizes them into folders.

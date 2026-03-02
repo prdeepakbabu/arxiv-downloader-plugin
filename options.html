@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ArXiv PDF Downloader — Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      background: #f8f9fa;
+      color: #212529;
+      padding: 32px;
+      max-width: 560px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #b31b1b;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #b31b1b;
+    }
+    section {
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    section h2 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6c757d;
+      margin-bottom: 12px;
+    }
+    .field {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+    }
+    .field input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      accent-color: #b31b1b;
+      flex-shrink: 0;
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select {
+      flex: 1;
+      padding: 5px 8px;
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #212529;
+      background: white;
+    }
+    .field input[type="number"] { max-width: 70px; flex: none; }
+    .field .field-label {
+      min-width: 160px;
+      color: #495057;
+    }
+    .hint {
+      font-size: 11px;
+      color: #868e96;
+      margin-top: 3px;
+      margin-left: 23px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    #saveBtn {
+      padding: 8px 24px;
+      background: #b31b1b;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    #saveBtn:hover { background: #8b1414; }
+    #savedMsg {
+      font-size: 13px;
+      color: #198754;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <h1>ArXiv PDF Downloader &mdash; Settings</h1>
+
+  <!-- Sources -->
+  <section>
+    <h2>Sources</h2>
+    <div class="field">
+      <label><input type="checkbox" id="sourceArxiv"> arxiv.org (abs, pdf, html pages)</label>
+    </div>
+    <div class="field">
+      <label><input type="checkbox" id="sourceHF"> HuggingFace Papers (huggingface.co/papers/…)</label>
+    </div>
+    <div class="field">
+      <label><input type="checkbox" id="sourceAr5iv"> ar5iv.org (HTML ArXiv viewer)</label>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section>
+    <h2>Download</h2>
+    <!-- Default mode: relative subfolder inside Downloads -->
+    <div class="field" id="defaultFolderRow">
+      <span class="field-label">Download folder</span>
+      <input type="text" id="folder" placeholder="arxiv-papers">
+      <button type="button" id="chooseFolderBtn"
+        style="padding:5px 10px; border:1px solid #ced4da; border-radius:4px;
+               background:#fff; font-size:12px; cursor:pointer; white-space:nowrap;">Browse&hellip;</button>
+    </div>
+    <p class="hint" id="folderHintDefault">Relative to your Downloads folder. e.g. &ldquo;arxiv-papers&rdquo; &rarr; ~/Downloads/arxiv-papers/</p>
+    <!-- Custom folder mode -->
+    <div id="customFolderRow" style="display:none;">
+      <div class="field">
+        <span class="field-label">Download folder</span>
+        <span id="customFolderName"
+          style="flex:1; padding:5px 8px; border:1px solid #ced4da; border-radius:4px;
+                 font-size:13px; color:#495057; background:#f8f9fa; min-height:28px;
+                 display:flex; align-items:center;"></span>
+        <button type="button" id="changeFolderBtn"
+          style="padding:5px 10px; border:1px solid #ced4da; border-radius:4px;
+                 background:#fff; font-size:12px; cursor:pointer; white-space:nowrap;">Change&hellip;</button>
+      </div>
+      <p class="hint">
+        Saving to custom folder.
+        <a href="#" id="resetFolderBtn" style="color:#b31b1b;">Reset to Downloads folder</a>
+      </p>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <span class="field-label">If file exists</span>
+      <select id="conflictAction">
+        <option value="uniquify">Auto-number (uniquify)</option>
+        <option value="overwrite">Overwrite</option>
+        <option value="prompt">Ask each time</option>
+      </select>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label><input type="checkbox" id="closeTabs"> Close tabs after download</label>
+    </div>
+    <div class="field" style="margin-top:10px">
+      <label><input type="checkbox" id="allWindows"> Scan all Chrome windows (not just current)</label>
+    </div>
+  </section>
+
+  <!-- API -->
+  <section>
+    <h2>API</h2>
+    <div class="field">
+      <span class="field-label">Delay between API calls</span>
+      <input type="number" id="apiDelay" min="1" max="10" value="3">
+      <span style="color:#6c757d">seconds</span>
+    </div>
+    <p class="hint">Minimum 1 s recommended to respect ArXiv rate limits.</p>
+  </section>
+
+  <!-- PDF -->
+  <section>
+    <h2>PDF</h2>
+    <div class="field">
+      <label>
+        <input type="checkbox" id="embedMetadata">
+        Embed metadata in PDF (title, authors, abstract, categories)
+      </label>
+    </div>
+    <p class="hint">Uses pdf-lib. Slower, but adds rich metadata visible in PDF viewers &amp; file explorers.</p>
+    <div class="field" style="margin-top:10px">
+      <label>
+        <input type="checkbox" id="tagPapers">
+        Tag papers by AI topic (NLP, CV, Speech, Agents, ML, Multimodal, AI)
+      </label>
+    </div>
+    <p class="hint">Uses ArXiv category codes + keyword matching on title &amp; abstract.</p>
+    <div class="field" style="margin-top:10px">
+      <label>
+        <input type="checkbox" id="topicFolders">
+        Organize into topic subfolders (e.g. arxiv-papers/NLP/, …/CV/)
+      </label>
+    </div>
+    <p class="hint">Papers with no matched topic go into an "Other" subfolder.</p>
+  </section>
+
+  <div class="actions">
+    <button id="saveBtn">Save Settings</button>
+    <span id="savedMsg"></span>
+  </div>
+
+  <script src="folder-store.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
